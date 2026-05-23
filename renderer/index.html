@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RISC-V 调试器</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="toolbar">
+      <div class="toolbar-left">
+        <button id="btn-start" class="btn btn-primary">启动模拟器</button>
+        <button id="btn-stop" class="btn btn-danger" disabled>停止</button>
+        <span class="separator"></span>
+        <button id="btn-continue" class="btn" disabled>运行</button>
+        <button id="btn-step" class="btn" disabled>单步</button>
+        <button id="btn-halt" class="btn" disabled>暂停</button>
+        <span class="separator"></span>
+        <label class="file-input-wrapper">
+          <input type="file" id="file-load" accept=".elf,.bin,.hex" style="display: none;">
+          <span class="btn">加载程序</span>
+        </label>
+      </div>
+      <div class="toolbar-right">
+        <div class="status-indicator">
+          <span id="status-dot" class="status-dot status-disconnected"></span>
+          <span id="status-text">未连接</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <aside class="sidebar-left">
+        <div class="panel">
+          <div class="panel-header">
+            <h3>寄存器</h3>
+            <div class="panel-actions">
+              <button id="btn-refresh-regs" class="btn-small" title="刷新">↻</button>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div id="registers-container" class="registers-grid">
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h3>控制状态寄存器 (CSR)</h3>
+          </div>
+          <div class="panel-body">
+            <div id="csr-container" class="registers-grid">
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <section class="center-panel">
+        <div class="panel">
+          <div class="panel-header">
+            <h3>反汇编</h3>
+            <div class="panel-actions">
+              <button id="btn-add-breakpoint" class="btn-small" title="添加断点">●</button>
+              <input type="text" id="addr-goto" class="addr-input" placeholder="跳转到地址 (0x...)" />
+            </div>
+          </div>
+          <div class="panel-body">
+            <div id="disassembly-container" class="disassembly-list">
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h3>控制台</h3>
+            <div class="panel-actions">
+              <button id="btn-clear-console" class="btn-small" title="清空">✕</button>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div id="console-output" class="console-output">
+            </div>
+            <div class="console-input-row">
+              <input type="text" id="gdb-command-input" placeholder="输入 GDB 命令 (如: g, m80000000,10)..." />
+              <button id="btn-send-gdb" class="btn">发送</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="sidebar-right">
+        <div class="panel">
+          <div class="panel-header">
+            <h3>内存视图</h3>
+            <div class="panel-actions">
+              <input type="text" id="mem-address" class="addr-input" placeholder="地址" value="0x80000000" />
+              <input type="number" id="mem-length" class="length-input" placeholder="长度" value="256" min="16" max="4096" step="16" />
+              <button id="btn-refresh-mem" class="btn-small" title="刷新">↻</button>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div id="memory-container" class="memory-view">
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h3>断点</h3>
+            <div class="panel-actions">
+              <button id="btn-remove-all-breakpoints" class="btn-small" title="清除所有">✕</button>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="breakpoint-input-row">
+              <input type="text" id="new-breakpoint-addr" class="addr-input" placeholder="地址 (0x...)" />
+              <button id="btn-add-breakpoint-confirm" class="btn-small">添加</button>
+            </div>
+            <div id="breakpoints-list" class="breakpoints-list">
+              <p class="empty-text">暂无断点</p>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

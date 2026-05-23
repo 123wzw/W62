@@ -1,0 +1,17 @@
+node_modules/
+dist/
+out/
+*.log
+.DS_Store
+Thumbs.db
+
+simulator/build/
+simulator/*.exe
+simulator/*.obj
+simulator/*.o
+
+.vscode/
+.idea/
+*.swp
+*.swo
+*~

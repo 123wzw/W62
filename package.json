@@ -1,0 +1,33 @@
+{
+  "name": "riscv-debugger",
+  "version": "1.0.0",
+  "description": "RISC-V Desktop Debugger with Electron Frontend and C++ Simulator Backend",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "start:simulator": "cd simulator && build\\riscv-simulator.exe",
+    "build:simulator": "cd simulator && mkdir -p build && cd build && cmake .. && cmake --build .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder"
+  },
+  "keywords": ["riscv", "debugger", "electron", "gdb"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1"
+  },
+  "build": {
+    "appId": "com.riscv.debugger",
+    "productName": "RISC-V Debugger",
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "simulator/build/riscv-simulator.exe"
+    ],
+    "win": {
+      "target": "nsis"
+    }
+  }
+}
